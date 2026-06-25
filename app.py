@@ -194,6 +194,10 @@ class FigmaHolidayPlannerApp:
 
         header_bar = tk.Frame(self.right_col, bg=COLOR_CARD_SURF)
         header_bar.pack(fill='x', padx=20, pady=15)
+
+        self.file_btn = tk.Button(header_bar, text="📥 SAVE AS GUIDE (LOCAL FILE)", font=(FONT_FAMILY, 9, "bold"),
+                                  bg="#E5E7EB", fg=COLOR_TEXT_MAIN, relief="flat", padx=15, pady=8, state="active")
+        self.file_btn.pack(side='right', fill='x', pady=10)
         
         tk.Label(header_bar, text="Cultural Insights Dashboard", font=FONT_LABEL, fg=COLOR_PRIMARY, bg=COLOR_CARD_SURF).pack(anchor="w")
         self.header_title_label = tk.Label(header_bar, text=f"{selected_h.name} ({country_name})", font=FONT_MAIN_TITLE, fg=COLOR_TEXT_MAIN, bg=COLOR_CARD_SURF)
@@ -205,9 +209,6 @@ class FigmaHolidayPlannerApp:
         
         export_card = tk.Frame(self.right_col, bg=COLOR_CANVAS_BG, pady=15)
         export_card.pack(fill='x', padx=20, pady=15)
-        
-        self.file_btn = tk.Button(export_card, text="📥 SAVE AS GUIDE (LOCAL FILE)", font=(FONT_FAMILY, 9, "bold"), bg="#E5E7EB", fg=COLOR_TEXT_MAIN, relief="flat", padx=15, pady=8, state="disabled")
-        self.file_btn.pack()
 
         self.screen.update_idletasks()
         
@@ -321,4 +322,4 @@ if __name__ == "__main__":
     app = FigmaHolidayPlannerApp(screen)
     
     # Hand control loop layer processing off to your main loop executor
-screen.mainloop()
+    screen.mainloop()
